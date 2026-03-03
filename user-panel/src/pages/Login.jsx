@@ -23,7 +23,9 @@ const Login = () => {
     axios.post("http://localhost:3000/login", formdata)
       .then((res) => {
         if (res.data.status) {
+          // save user id and login flag
           localStorage.setItem("user_id", res.data.data.user_id);
+          localStorage.setItem("islogin","true");
           alert("Login successful ✅");
           navigate("/");
         } else {

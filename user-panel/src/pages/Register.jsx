@@ -28,9 +28,9 @@ const Register = () => {
           alert(res.data.message);
 
           console.log(res.data.data);
-          // console.log(res.data.data.user_id);
-          
-          localStorage.setItem("user_id", res.data.data);
+          // The backend may return an object containing user_id. Extract it explicitly
+          const id = res.data.data.user_id || res.data.data.id || res.data.data;
+          localStorage.setItem("user_id", id);
           localStorage.setItem("islogin","true");
           
           navigate("/");

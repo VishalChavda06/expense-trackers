@@ -9,7 +9,10 @@ const UserNavbar = () => {
 
 
   const handlelogout = () => {
-    localStorage.clear();
+    // only clear the login state; keep user_id so that data associated with the user
+    // remains available if they log in again later
+    localStorage.removeItem("islogin");
+    // optionally don't remove user_id so it can be reused
     alert("Logout successful ✅");
     navigate("/login");
   }
